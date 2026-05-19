@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Localized Numerals Example</title>
+    <style>:root{--base-font:20px;--line-height:1.6;--max-width:900px;--bg:#f7f9fc;--card:#ffffff;--text:#0b0b0b;--accent:#0b6df6}html,body{height:100%}body{font-family:Feather,DIN,"DIN Next",Roboto,"Helvetica Neue",Arial,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--base-font);line-height:var(--line-height);color:var(--text);background:var(--bg);margin:0;min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;display:block}main{width:100%;max-width:var(--max-width);margin:0 auto;padding:28px;box-sizing:border-box;min-height:100vh;display:grid;gap:14px;justify-items:center}.examples{display:grid;grid-template-columns:repeat(2,minmax(320px,1fr));gap:10px;width:100%}article{background:var(--card);padding:16px 18px;margin:10px 0;border-radius:10px;border:1px solid rgba(11,109,246,0.08);box-shadow:0 1px 2px rgba(10,10,10,0.06);font-size:1rem;letter-spacing:0.01em;font-weight:400;font-variant-numeric:tabular-nums;-webkit-font-feature-settings:"tnum" 1;font-feature-settings:"tnum" 1}.examples article.control{border-color:rgba(255,0,0,0.8)}#num-toggle{font-family:Feather,inherit;font-weight:700;font-size:1.05rem;padding:12px 18px;border-radius:10px;border:none;color:white;cursor:pointer;letter-spacing:-0.01em;width:auto;min-width:220px;max-width:100%;box-sizing:border-box;display:block;transition:background-color 150ms ease}#num-toggle.en-state{background:#58cc02}#num-toggle.bn-state{background:#2b70c9}#num-toggle:focus{outline:3px solid rgba(11,109,246,0.18);outline-offset:3px}button{min-height:44px}@media (max-width:820px){.examples{grid-template-columns:1fr}}@media (max-width:520px){:root{--base-font:18px}body{padding:16px}}@media (prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+</head>
+<body>
+    <main>
+        <button id="num-toggle">Switch to Bengali Numerals</button>
+        <section class="examples">
+            <article class="control">Control String: English numerals 1 2 3 4 5 6 7 8 9 0</article>
+            <article>There are 3 kinds of people: those who can count and those who can't.</article>
+            <article>A journey of 1,000 miles begins with a single step.</article>
+            <article>Bengali Calender: 1109 সাল</article>
+            <article>Gregorian Calender: 1109 AD</article>
+            <article>7 দিনের স্ট্রিক</article>
+            <article>A bird in the hand is worth 2 in the bush.</article>
+            <article>2 in 1, and 1 is none — a sharp reminder.</article>
+            <article>Two heads are better than 1.</article>
+            <article>Give it 100% — leave nothing behind.</article>
+            <article>3 strikes and you're out.</article>
+            <article>Catch-22: the paradox of choice and consequence.</article>
+            <article>99 problems but 1 ain't one.</article>
+            <article>The rule of 3: show 3 examples to prove a point (3).</article>
+            <article>10 out of 10 would recommend.</article>
+            <article>আজ ৫টি কাজ বাকি আছে</article>
+        </section>
+    </main>
+</body>
+<script>
+(function(){
+    const bnDigits = '০১২৩৪৫৬৭৮৯';
+    const articles = document.querySelectorAll('.examples article:not(.control)');
+    const btn = document.getElementById('num-toggle');
+    let mode = 'en';
+
+    function toBengali(text){
+        return text.replace(/\d/g, digit => bnDigits[digit]);
+    }
+
+    function toEnglish(text){
+        return text.replace(/[০১২৩৪৫৬৭৮৯]/g, digit => String(bnDigits.indexOf(digit)));
+    }
+
+    function setMode(value){
+        mode = value;
+        articles.forEach(article => {
+            article.textContent = mode === 'bn' ? toBengali(article.textContent) : toEnglish(article.textContent);
+        });
+        const isBn = mode === 'bn';
+        btn.textContent = isBn ? 'Switch to English Numerals' : 'Switch to Bengali Numerals';
+        btn.classList.toggle('bn-state', isBn);
+        btn.classList.toggle('en-state', !isBn);
+    }
+
+    btn.addEventListener('click', () => setMode(mode === 'bn' ? 'en' : 'bn'));
+    setMode('en');
+})();
+</script>
+</html>
